@@ -1,0 +1,336 @@
+basePath: /
+definitions:
+  orders.Order:
+    properties:
+      id:
+        example: 1
+        type: integer
+      product_id:
+        example: 1
+        type: integer
+      quantity:
+        example: 2
+        type: integer
+      user_id:
+        example: 1
+        type: integer
+    required:
+    - product_id
+    - quantity
+    - user_id
+    type: object
+  products.Product:
+    properties:
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Laptop
+        type: string
+      price:
+        example: 999.99
+        type: number
+    required:
+    - name
+    - price
+    type: object
+  users.User:
+    properties:
+      email:
+        example: john@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: John Doe
+        minLength: 2
+        type: string
+    required:
+    - email
+    - name
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Учебный монолит с Users, Products и Orders
+  title: Monolith API
+  version: "1.0"
+paths:
+  /orders:
+    get:
+      consumes:
+      - application/json
+      description: Get list of all orders or create a new order
+      parameters:
+      - description: Order object for creation
+        in: body
+        name: order
+        schema:
+          $ref: '#/definitions/orders.Order'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/orders.Order'
+            type: array
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/orders.Order'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all orders or create a new order
+      tags:
+      - orders
+    post:
+      consumes:
+      - application/json
+      description: Get list of all orders or create a new order
+      parameters:
+      - description: Order object for creation
+        in: body
+        name: order
+        schema:
+          $ref: '#/definitions/orders.Order'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/orders.Order'
+            type: array
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/orders.Order'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all orders or create a new order
+      tags:
+      - orders
+  /orders/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Get order by ID
+      parameters:
+      - description: Order ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/orders.Order'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get order by ID
+      tags:
+      - orders
+  /products:
+    get:
+      consumes:
+      - application/json
+      description: Get list of all products or create a new product
+      parameters:
+      - description: Product object for creation
+        in: body
+        name: product
+        schema:
+          $ref: '#/definitions/products.Product'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/products.Product'
+            type: array
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/products.Product'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all products or create a new product
+      tags:
+      - products
+    post:
+      consumes:
+      - application/json
+      description: Get list of all products or create a new product
+      parameters:
+      - description: Product object for creation
+        in: body
+        name: product
+        schema:
+          $ref: '#/definitions/products.Product'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/products.Product'
+            type: array
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/products.Product'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all products or create a new product
+      tags:
+      - products
+  /products/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Get product by ID
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/products.Product'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get product by ID
+      tags:
+      - products
+  /users:
+    get:
+      consumes:
+      - application/json
+      description: Get list of all users or create a new user
+      parameters:
+      - description: User object for creation
+        in: body
+        name: user
+        schema:
+          $ref: '#/definitions/users.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/users.User'
+            type: array
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/users.User'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all users or create a new user
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Get list of all users or create a new user
+      parameters:
+      - description: User object for creation
+        in: body
+        name: user
+        schema:
+          $ref: '#/definitions/users.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/users.User'
+            type: array
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/users.User'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all users or create a new user
+      tags:
+      - users
+  /users/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Get user by ID
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/users.User'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get user by ID
+      tags:
+      - users
+swagger: "2.0"
